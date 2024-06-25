@@ -112,7 +112,7 @@ All endpoint classes must contain the following properties.
 
 All other content in an endpoint class is dedicated to building the path returned by ``path``.  This may include other properties to define and enable/disable things such as query-strings, and ``path`` content.
 
-For example, if the endpoint path includes a fabric name, you'll likely include a mandatory property (both setter and getter) that allows the caller the set the fabric name.  The ``path`` getter would then check that the fabric name is set and throw a ``ValueError`` if it's not set.
+For example, if the endpoint path includes a fabric name, you'll likely include a mandatory property (both setter and getter) that allows the caller the set the fabric name, and class methods to retrieve the fabric name.  The ``path`` getter would then check that the fabric name is set and throw a ``ValueError`` if it's not set.
 
 ```python
     def build_path(self):
