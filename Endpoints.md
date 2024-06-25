@@ -6,7 +6,7 @@ Controller endpoints are shared across modules. Endpoints within modules should 
 
 The endpoint definitions share NDFC API's hierarchy, with the top-level of this hierarchy located within the repo at:
 
-`dcnm/module_utils/common/api/`
+`dcnm/plugins/module_utils/common/api/`
 
 ### Contents
 
