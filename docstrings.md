@@ -2,7 +2,7 @@
 
 ## Contents
 
-Docstrings should be written using Markdown (VS Code can parse Markdown when you hover your mouse over a class or class instance) and should contain the following sections.
+docstring content should be written using Markdown.  This allows VS Code and other code editors to render the docstring when you hover your mouse over a class or class instance, method, etc).  docstrings should include the following sections, in the order shown.
 
 ```python
 class Myclass:
@@ -23,7 +23,7 @@ class Myclass:
     An optional section providing more detail about the class.
 
     ### Notes
-    Any notes that a user of the class might need.
+    Any notes that a user of the class (or your future self) might need.
 
     ### Usage
     A usage example.
