@@ -62,7 +62,6 @@ Let's look at how a basic class is structured.
 
 ### ``__init__()``
 
-``__init__()`` may call ``super().__init__()`` if this is a subclass.  We omit that in our example.
 
 ```python
 class EpNewEndpoint:
@@ -70,10 +69,11 @@ class EpNewEndpoint:
     <markdown description (see more below)>
     """
     def __init__(self):
+        super().__init__()
         self.class_name = self.__class__.__name__
         self.log = logging.getLogger(f"dcnm.{self.class_name}")
         self.required_properties = set()
-        self.required_properties.add("my_property")
+        self.required_properties.add("fabric_name")
         self._build_properties()
         msg = "ENTERED api.v1.path.to.endpoint."
         msg += f"EpNewEndpoint.{self.class_name}"
@@ -81,16 +81,18 @@ class EpNewEndpoint:
 
     def _build_properties(self):
         self.properties = {}
+        self.properties["fabric_name"] = None
         self.properties["verb"] = "POST"
 ```
 
 Above, we have:
 
-1. Assigned ``self.class_name`` (which can be used within modules to verify that the correct class is being accessed).
-2. Initialized a logger under the namespace ``dcnm.EpNewEndpoint``
-3. Add any required (mandatory) properties to a ``set()`` for later validation.
-4. Logged a debug message indicating that the class has been entered.
-5. Set the verb for this endpoint to ``POST``
+1. Called super().__init__() since we are very likely a subclass of a class higher up the API hierarchy.
+2. Assigned ``self.class_name`` (which can be used within modules to verify that the correct class is being accessed).
+3. Initialized a logger under the namespace ``dcnm.EpNewEndpoint``
+4. Add any required (mandatory) properties to a ``set()`` for later validation.  In this case, ``fabric_name``.
+5. Logged a debug message indicating that the class has been entered.
+6. Set the verb for this endpoint to ``POST``
 
 ### Class properties
 
@@ -112,14 +114,41 @@ All other content in an endpoint class is dedicated to building the path returne
 For example, if the endpoint path includes a fabric name, you'll likely include a mandatory property (both setter and getter) that allows the caller the set the fabric name.  The ``path`` getter would then check that the fabric name is set and throw a ``ValueError`` if it's not set.
 
 ```python
-@property
-def path(self):
-    if self.fabric_name is None and "fabric_name" in self.required_properties:
-        msg = f"{self.class_name}.{method_name}: "
-        msg += "fabric_name must be set prior to accessing path."
-        raise ValueError(msg)
-    return self.build_path()
+    def build_path(self):
+        # self.fabrics inherited from our parent class, or our parent's parent, etc.
+        return f"{self.fabrics}/{self.fabric}/whateverEndpoint
 
-def verb(self):
-    return self.properties["verb"]
+    @property
+    def path(self):
+        if self.fabric_name is None and "fabric_name" in self.required_properties:
+            msg = f"{self.class_name}.{method_name}: "
+            msg += "fabric_name must be set prior to accessing path."
+            raise ValueError(msg)
+        return self.build_path()
+
+    @property
+    def verb(self):
+        return self.properties["verb"]
+
+    @property
+    def fabric_name(self):
+        """
+        ### Summary
+        The fabric name required by the endpoint
+
+        ### Raises
+        - setter: ``ValueError`` if fabric_name is not valid.
+        """
+        return self.properties["fabric_name"]
+
+    @fabric_name.setter
+    def fabric_name(self, value):
+        method_name = inspect.stack()[0][3]
+        try:
+            self.conversion.validate_fabric_name(value)
+        except (TypeError, ValueError) as error:
+            msg = f"{self.class_name}.{method_name}: "
+            msg += f"{error}"
+            raise ValueError(msg) from error
+        self.properties["fabric_name"] = value
 ```
