@@ -88,29 +88,29 @@ class EpNewEndpoint:
 Above, we have:
 
 1. Added a docstring (see [docstrings](https://github.com/allenrobel/dcnm_collection_developer_guide/wiki/docstrings) for details).
-2. Called super().__init__() since we are very likely a subclass of a class higher up the API hierarchy.
+2. Called ``super().__init__()`` since we are very likely a subclass of a class higher up the API hierarchy.
 3. Assigned ``self.class_name`` (which can be used within modules to verify that the correct class is being accessed).
 4. Initialized a logger under the namespace ``dcnm.EpNewEndpoint``
 5. Add any required (mandatory) properties to a ``set()`` for later validation.  In this case, ``fabric_name``.
 6. Logged a debug message indicating that the class has been entered.
-7. Set the verb for this endpoint to ``POST``
+7. Set the ``verb`` for this endpoint to ``POST``
 
 ### Class properties
 
 All endpoint classes must contain the following properties.
 
-- path
+- ``path``
   - The API path for this endpoint.
-- verb
+- ``verb``
   - The verb used by this endpoint
-    - DELETE
-    - GET
-    - POST
-    - PUT
+    - ``DELETE``
+    - ``GET``
+    - ``POST``
+    - ``PUT``
 
 ### Other class content
 
-All other content in an endpoint class is dedicated to building the path returned by ``path``.  This may include other properties to define and enable/disable things such as query-strings, and path content.
+All other content in an endpoint class is dedicated to building the path returned by ``path``.  This may include other properties to define and enable/disable things such as query-strings, and ``path`` content.
 
 For example, if the endpoint path includes a fabric name, you'll likely include a mandatory property (both setter and getter) that allows the caller the set the fabric name.  The ``path`` getter would then check that the fabric name is set and throw a ``ValueError`` if it's not set.
 
