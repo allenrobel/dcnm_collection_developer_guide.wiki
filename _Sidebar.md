@@ -1,2 +1,0 @@
-- [Home](https://github.com/allenrobel/dcnm_collection_developer_guide/wiki#dcnm-collection-developer-guide)
-- [Endpoints](https://github.com/allenrobel/dcnm_collection_developer_guide/wiki/Endpoints)
