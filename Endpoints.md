@@ -87,12 +87,13 @@ class EpNewEndpoint:
 
 Above, we have:
 
-1. Called super().__init__() since we are very likely a subclass of a class higher up the API hierarchy.
-2. Assigned ``self.class_name`` (which can be used within modules to verify that the correct class is being accessed).
-3. Initialized a logger under the namespace ``dcnm.EpNewEndpoint``
-4. Add any required (mandatory) properties to a ``set()`` for later validation.  In this case, ``fabric_name``.
-5. Logged a debug message indicating that the class has been entered.
-6. Set the verb for this endpoint to ``POST``
+1. Added a docstring (see [docstrings](https://github.com/allenrobel/dcnm_collection_developer_guide/wiki/docstrings) for details).
+2. Called super().__init__() since we are very likely a subclass of a class higher up the API hierarchy.
+3. Assigned ``self.class_name`` (which can be used within modules to verify that the correct class is being accessed).
+4. Initialized a logger under the namespace ``dcnm.EpNewEndpoint``
+5. Add any required (mandatory) properties to a ``set()`` for later validation.  In this case, ``fabric_name``.
+6. Logged a debug message indicating that the class has been entered.
+7. Set the verb for this endpoint to ``POST``
 
 ### Class properties
 
