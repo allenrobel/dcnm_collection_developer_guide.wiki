@@ -1,10 +1,14 @@
 # Controller Endpoints
 
-Controller endpoints are shared across modules.  The endpoint definitions share NDFC API's hierarchy, with the top-level of this hierarchy located within the repo at:
+Controller endpoints are shared across modules. Endpoints within modules should leverage the endpoint classes described here.  If an endpoint class does not exist, one should be written and included within the pull request so that future modules can leverage it.
+
+## Hierarchy
+
+The endpoint definitions share NDFC API's hierarchy, with the top-level of this hierarchy located within the repo at:
 
 `dcnm/module_utils/common/api/`
 
-Endpoints within modules should leverage the endpoint classes located above.  If an endpoint class does not exist, one should be written and included within the pull request.
+### Contents
 
 Below shows the current hierarchy and contents.
 
@@ -52,11 +56,13 @@ api
 19 directories, 19 files
 ```
 
-Let's look at a basic class is structured.
+## Basic endpoint class structure
+
+Let's look at how a basic class is structured.
 
 ### ``__init__()``
 
-``__init__()`` may call super().__init__() if this is a subclass.  We omit that in our example.
+``__init__()`` may call ``super().__init__()`` if this is a subclass.  We omit that in our example.
 
 ```python
 class EpNewEndpoint:
@@ -80,3 +86,17 @@ Above, we have:
 2. Initialized a logger under the namespace ``dcnm.EpNewEndpoint``
 3. Add any required (mandatory) properties to a ``set()`` for later validation.
 4. Logged a debug message indicating that the class has been entered.
+
+### Class properties
+
+All endpoint classes must contain the following properties.
+
+- path
+  - The API path for this endpoint.
+- verb
+  - The verb used by this endpoint
+    - DELETE
+    - GET
+    - POST
+    - PUT
+
