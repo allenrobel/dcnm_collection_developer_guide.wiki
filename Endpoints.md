@@ -1,0 +1,82 @@
+# Controller Endpoints
+
+Controller endpoints are shared across modules.  The endpoint definitions share NDFC API's hierarchy, with the top-level of this hierarchy located within the repo at:
+
+`dcnm/module_utils/common/api/`
+
+Endpoints within modules should leverage the endpoint classes located above.  If an endpoint class does not exist, one should be written and included within the pull request.
+
+Below shows the current hierarchy and contents.
+
+```bash
+arobel@AROBEL-M-G793 common % tree -I __\*__\* api
+api
+├── api.py
+└── v1
+    ├── configtemplate
+    │   ├── configtemplate.py
+    │   └── rest
+    │       ├── config
+    │       │   ├── config.py
+    │       │   └── templates
+    │       │       └── templates.py
+    │       └── rest.py
+    ├── fm
+    │   └── fm.py
+    ├── imagemanagement
+    │   ├── imagemanagement.py
+    │   └── rest
+    │       ├── imagemgnt
+    │       │   └── imagemgnt.py
+    │       ├── imageupgrade
+    │       │   └── imageupgrade.py
+    │       ├── policymgnt
+    │       │   └── policymgnt.py
+    │       ├── rest.py
+    │       └── stagingmanagement
+    │           └── stagingmanagement.py
+    ├── lan_fabric
+    │   ├── lan_fabric.py
+    │   └── rest
+    │       ├── control
+    │       │   ├── control.py
+    │       │   ├── fabrics
+    │       │   │   └── fabrics.py
+    │       │   └── switches
+    │       │       └── switches.py
+    │       ├── inventory
+    │       │   └── inventory.py
+    │       └── rest.py
+    └── v1.py
+
+19 directories, 19 files
+```
+
+Let's look at a basic class is structured.
+
+### ``__init__()``
+
+``__init__()`` may call super().__init__() if this is a subclass.  We omit that in our example.
+
+```python
+class EpNewEndpoint:
+    """
+    <markdown description (see more below)>
+    """
+    def __init__(self):
+        self.class_name = self.__class__.__name__
+        self.log = logging.getLogger(f"dcnm.{self.class_name}")
+        self.required_properties = set()
+        self.required_properties.add("my_property")
+        self._build_properties()
+        msg = "ENTERED api.v1.path.to.endpoint."
+        msg += f"EpNewEndpoint.{self.class_name}"
+        self.log.debug(msg)
+```
+
+Above, we have:
+
+1. Assigned ``self.class_name`` (which can be used within modules to verify that the correct class is being accessed).
+2. Initialized a logger under the namespace ``dcnm.EpNewEndpoint``
+3. Add any required (mandatory) properties to a ``set()`` for later validation.
+4. Logged a debug message indicating that the class has been entered.
