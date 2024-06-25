@@ -78,6 +78,10 @@ class EpNewEndpoint:
         msg = "ENTERED api.v1.path.to.endpoint."
         msg += f"EpNewEndpoint.{self.class_name}"
         self.log.debug(msg)
+
+    def _build_properties(self):
+        self.properties = {}
+        self.properties["verb"] = "POST"
 ```
 
 Above, we have:
@@ -86,6 +90,7 @@ Above, we have:
 2. Initialized a logger under the namespace ``dcnm.EpNewEndpoint``
 3. Add any required (mandatory) properties to a ``set()`` for later validation.
 4. Logged a debug message indicating that the class has been entered.
+5. Set the verb for this endpoint to ``POST``
 
 ### Class properties
 
@@ -100,3 +105,21 @@ All endpoint classes must contain the following properties.
     - POST
     - PUT
 
+### Other class content
+
+All other content in an endpoint class is dedicated to building the path returned by ``path``.  This may include other properties to define and enable/disable things such as query-strings, and path content.
+
+For example, if the endpoint path includes a fabric name, you'll likely include a mandatory property (both setter and getter) that allows the caller the set the fabric name.  The ``path`` getter would then check that the fabric name is set and throw a ``ValueError`` if it's not set.
+
+```python
+@property
+def path(self):
+    if self.fabric_name is None and "fabric_name" in self.required_properties:
+        msg = f"{self.class_name}.{method_name}: "
+        msg += "fabric_name must be set prior to accessing path."
+        raise ValueError(msg)
+    return self.build_path()
+
+def verb(self):
+    return self.properties["verb"]
+```
