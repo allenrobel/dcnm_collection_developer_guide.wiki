@@ -75,8 +75,7 @@ class EpNewEndpoint:
         self.required_properties = set()
         self.required_properties.add("fabric_name")
         self._build_properties()
-        msg = "ENTERED api.v1.path.to.endpoint."
-        msg += f"EpNewEndpoint.{self.class_name}"
+        msg = f"ENTERED api.v1.path.to.endpoint.{self.class_name}"
         self.log.debug(msg)
 
     def _build_properties(self):
