@@ -115,7 +115,7 @@ All other content in an endpoint class is dedicated to building the path returne
 For example, if the endpoint path includes a fabric name, you'll likely include a mandatory property (both setter and getter) that allows the caller the set the fabric name, and class methods to retrieve the fabric name.  The ``path`` getter would then check that the fabric name is set and throw a ``ValueError`` if it's not set.
 
 ```python
-    def build_path(self):
+    def _build_path(self):
         """
         ### Summary
         Build the endpoint path.
@@ -141,7 +141,7 @@ For example, if the endpoint path includes a fabric name, you'll likely include 
             msg = f"{self.class_name}.{method_name}: "
             msg += "fabric_name must be set prior to accessing path."
             raise ValueError(msg)
-        return self.build_path()
+        return self._build_path()
 
     @property
     def verb(self):
