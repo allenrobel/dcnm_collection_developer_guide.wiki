@@ -116,11 +116,27 @@ For example, if the endpoint path includes a fabric name, you'll likely include 
 
 ```python
     def build_path(self):
-        # self.fabrics inherited from our parent class, or our parent's parent, etc.
+        """
+        ### Summary
+        Build the endpoint path.
+
+        ### Raises
+        None
+
+        ### Notes
+        - self.fabrics is inherited from our parent class.
+        """
         return f"{self.fabrics}/{self.fabric}/whateverEndpoint
 
     @property
     def path(self):
+        """
+        ### Summary
+        Return the endpoint path.
+
+        ### Raises
+        - ``ValueError`` if ``fabric_name`` is not set.
+        """
         if self.fabric_name is None and "fabric_name" in self.required_properties:
             msg = f"{self.class_name}.{method_name}: "
             msg += "fabric_name must be set prior to accessing path."
@@ -129,6 +145,13 @@ For example, if the endpoint path includes a fabric name, you'll likely include 
 
     @property
     def verb(self):
+        """
+        ### Summary
+        Return the endpoint verb
+
+        ### Raises
+        None
+        """
         return self.properties["verb"]
 
     @property
